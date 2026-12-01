@@ -1,0 +1,36 @@
+# Studio Eid Carla — arquivos para instalação no celular
+
+Este pacote contém os arquivos auxiliares para transformar o site em um PWA instalável.
+
+## Arquivos
+- `manifest.webmanifest`: nome, cores e configuração de instalação.
+- `sw.js`: cache básico da interface e suporte de abertura.
+- `pwa.js`: registra o service worker.
+- `icon-192.png` e `icon-512.png`: ícones EC.
+
+## Integração com o index.html que você já tem
+
+O seu `index.html` já contém:
+`<link rel="manifest" href="manifest.webmanifest">`
+
+1. Coloque todos os arquivos deste pacote na mesma pasta do `index.html`.
+2. No `index.html`, localize o final `</body>`.
+3. Imediatamente ANTES de `</body>`, acrescente esta linha:
+   `<script src="pwa.js"></script>`
+4. Salve o arquivo.
+
+Não substitua o endereço nem a chave do Supabase que já estão no seu código. A chave `sb_publishable_` é a chave pública usada pelo app; não coloque uma chave `service_role` no navegador.
+
+## Publicação
+
+Envie para a raiz do repositório do GitHub Pages:
+- `index.html`
+- `manifest.webmanifest`
+- `sw.js`
+- `pwa.js`
+- `icon-192.png`
+- `icon-512.png`
+
+O endereço precisa ser HTTPS. Depois de publicado, abra o endereço no Chrome do Android e use o menu ⋮ > Instalar app (ou Adicionar à tela inicial).
+
+Observação: o cache mantém a interface básica disponível, mas login, consultas e gravações no Supabase precisam de internet.

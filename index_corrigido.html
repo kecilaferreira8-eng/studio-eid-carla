@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee7dc"><title>Studio Eid Carla | Gestão</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f7f4ef;--panel:#fffdfa;--ink:#3d352e;--muted:#8d8175;--gold:#b18a55;--gold2:#d7bd91;--line:#e9e1d6;--dark:#514438;--red:#a34e45;--green:#54745d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{background:#eee7dc;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:22px}
+.brand{padding:4px 10px 18px;border-bottom:1px solid #dcd1c2}.brand strong{display:block;font-family:Georgia,serif;font-size:23px;letter-spacing:.03em}.brand span{font-size:10px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+nav{display:grid;gap:7px}nav button{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:10px;color:#65594e}nav button.active,nav button:hover{background:#fffaf2;color:#6d512e}nav button .ico{display:inline-block;width:25px;color:var(--gold)}
+.sidebar-foot{margin-top:auto;color:var(--muted);font-size:12px;padding:10px}
+main{padding:30px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.18em;text-transform:uppercase}.top h1{font:30px Georgia,serif;margin:4px 0}.userbox{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#dfcfb6;color:#624b30;display:grid;place-items:center;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 14px #57452a08}.stat label{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font:27px Georgia,serif;margin-top:8px}.stat small{color:var(--muted)}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.panel h2{font:21px Georgia,serif;margin:0 0 14px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.btn{border:1px solid var(--gold2);background:#fffaf2;color:#70542e;padding:9px 14px;border-radius:9px}.btn.primary{background:var(--dark);border-color:var(--dark);color:white}.btn.danger{color:var(--red);border-color:#e7c9c4;background:#fff8f7}.btn.small{padding:6px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:500;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #f0ebe4}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;background:#f2eee8;color:#756858}.pill.paid{background:#edf4ed;color:var(--green)}.pill.pending{background:#fbf1df;color:#9a7136}
+.empty{padding:25px;text-align:center;color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{max-width:230px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);outline-color:var(--gold2)}textarea{min-height:75px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted)}.field.full{grid-column:1/-1}
+.modal{position:fixed;inset:0;background:#2c241dcc;display:grid;place-items:center;padding:18px;z-index:5}.modal-card{background:var(--panel);border-radius:16px;padding:22px;width:min(600px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{font:24px Georgia,serif;margin:0}.close{border:0;background:transparent;font-size:24px;color:var(--muted)}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(420px,100%);background:var(--panel);padding:32px;border:1px solid var(--line);border-radius:18px}.login .brand{border:0;padding:0 0 20px}.login p{color:var(--muted);font-size:13px}.login label{font-size:12px;color:var(--muted)}
+.notice{padding:12px 14px;border-radius:9px;background:#f6efe3;color:#755b36;font-size:13px;margin-bottom:14px}
+.mobile-head{display:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:3;padding:10px 12px;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{display:none}nav{display:flex;overflow:auto;gap:5px}nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.sidebar-foot{display:none}main{padding:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:1fr}.top h1{font-size:25px}}
+@media(max-width:520px){main{padding:14px}.top{align-items:flex-start}.userbox span{display:none}.grid{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.panel{padding:13px;overflow:auto}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}table{min-width:520px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <section class="login-wrap">
+  <div class="login">
+   <div class="brand"><strong>Studio Eid Carla</strong><span>Estética Facial</span></div>
+   <h2 style="font:25px Georgia,serif;margin:8px 0">Bem-vinda</h2>
+   <p>Entre para acessar a agenda, clientes e gestão do studio.</p>
+   <div class="notice" id="setupNotice">Conexão com Supabase configurada. Entre para acessar o sistema.</div>
+   <form id="loginForm">
+    <div class="field"><label>E-mail</label><input type="email" id="email" required placeholder="seu@email.com"></div>
+    <div class="field" style="margin-top:12px"><label>Senha</label><input type="password" id="password" required placeholder="Sua senha"></div>
+    <button class="btn primary" style="width:100%;margin-top:18px">Entrar</button>
+   </form>
+   <p id="loginMsg"></p>
+  </div>
+ </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ffydxzjwnarczpezrfye.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_84P3BuQ5OhblON-DA-1oqQ_zpV02Bch";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("COLE_AQUI") && SUPABASE_ANON_KEY.length > 0 && !SUPABASE_ANON_KEY.includes("COLE_AQUI");
+let sb = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const $=s=>document.querySelector(s);
+const money=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let user=null, profile=null, appointments=[], clients=[], services=[], payments=[], current='dashboard';
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb){$('#loginMsg').textContent='O sistema ainda precisa ser conectado ao Supabase. Veja o README.';return}
+ const {data,error}=await sb.auth.signInWithPassword({email:$('#email').value,password:$('#password').value});
+ if(error){$('#loginMsg').textContent=error.message;return} user=data.user;await boot();});
+async function boot(){const {data:p}=await sb.from('profiles').select('*').eq('id',user.id).single();profile=p||{full_name:user.email,role:'staff'};
+ await refresh();render();}
+async function refresh(){const [a,c,s,p]=await Promise.all([
+ sb.from('appointments').select('*, clients(name,phone), services(name)').order('start_at'),
+ sb.from('clients').select('*').order('name'),
+ sb.from('services').select('*').eq('active',true).order('name'),
+ sb.from('payments').select('*, appointments(client_id, clients(name))').order('paid_at',{ascending:false})
+]);appointments=a.data||[];clients=c.data||[];services=s.data||[];payments=p.data||[];}
+function shell(){return `<div class="shell"><aside class="sidebar"><div class="brand"><strong>Studio Eid Carla</strong><span>Estética Facial</span></div><nav>
+${[['dashboard','▦','Visão geral'],['agenda','▣','Agenda'],['clientes','♙','Clientes'],['financeiro','◇','Financeiro'],['relatorios','▤','Relatórios']].map(([id,ic,n])=>`<button data-page="${id}" class="${current===id?'active':''}"><span class="ico">${ic}</span>${n}</button>`).join('')}
+</nav><div class="sidebar-foot">Studio Eid Carla · Gestão</div></aside><main><header class="top"><div><div class="eyebrow">Painel de gestão</div><h1>${({dashboard:'Visão geral',agenda:'Agenda',clientes:'Clientes',financeiro:'Financeiro',relatorios:'Relatórios'})[current]}</h1></div><div class="userbox"><span>${esc(profile.full_name||user.email)}</span><div class="avatar">${esc((profile.full_name||'C').slice(0,1).toUpperCase())}</div><button class="btn small" id="logout">Sair</button></div></header><div id="content"></div></main></div>`}
+function render(){ $('#app').innerHTML=shell();document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{current=b.dataset.page;render()});$('#logout').onclick=async()=>{await sb.auth.signOut();location.reload()};renderPage();}
+function renderPage(){const c=$('#content');if(current==='dashboard')c.innerHTML=dashboard();if(current==='agenda')c.innerHTML=agenda();if(current==='clientes')c.innerHTML=clientPage();if(current==='financeiro')c.innerHTML=finance();if(current==='relatorios')c.innerHTML=reports();wire();}
+function dashboard(){let day=appointments.filter(a=>a.start_at?.slice(0,10)===today());let received=payments.reduce((s,p)=>s+Number(p.amount),0);return `<div class="grid">
+<div class="stat"><label>Agendamentos hoje</label><strong>${day.length}</strong><small>Para ${new Date().toLocaleDateString('pt-BR')}</small></div>
+<div class="stat"><label>Clientes cadastradas</label><strong>${clients.length}</strong><small>Base do studio</small></div>
+<div class="stat"><label>Recebido registrado</label><strong>${money(received)}</strong><small>Todos os lançamentos</small></div>
+<div class="stat"><label>Agendamentos futuros</label><strong>${appointments.filter(a=>new Date(a.start_at)>=new Date()&&a.status!=='cancelled').length}</strong><small>Não cancelados</small></div></div>
+<div class="row"><section class="panel"><div class="panel-head"><h2>Agenda de hoje</h2><button class="btn small" data-page="agenda">Abrir agenda</button></div>${day.length?tableAppointments(day):'<div class="empty">Nenhum horário cadastrado para hoje.</div>'}</section><section class="panel"><h2>Acesso rápido</h2><div style="display:grid;gap:10px"><button class="btn" data-modal="appointment">＋ Novo agendamento</button><button class="btn" data-modal="client">＋ Nova cliente</button><button class="btn" data-page="financeiro">◇ Ver financeiro</button></div><p style="color:var(--muted);font-size:12px;margin-top:18px">Dica: mantenha os pagamentos atualizados para acompanhar os valores recebidos e pendentes.</p></section></div>`}
+function tableAppointments(list){return `<table><thead><tr><th>Horário</th><th>Cliente</th><th>Procedimento</th><th>Status</th></tr></thead><tbody>${list.map(a=>`<tr><td>${new Date(a.start_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(a.clients?.name||'—')}</td><td>${esc(a.services?.name||'—')}</td><td><span class="pill">${esc(a.status||'Agendado')}</span></td></tr>`).join('')}</tbody></table>`}
+function agenda(){return `<section class="panel"><div class="panel-head"><h2>Agendamentos</h2><button class="btn primary" data-modal="appointment">＋ Agendar</button></div><div class="toolbar"><input type="date" id="agendaDate" value="${today()}"><select id="agendaStatus"><option value="">Todos os status</option><option value="scheduled">Agendado</option><option value="completed">Concluído</option><option value="cancelled">Cancelado</option></select></div><div id="agendaRows">${tableAppointments(appointments)}</div></section>`}
+function clientPage(){return `<section class="panel"><div class="panel-head"><h2>Clientes</h2><button class="btn primary" data-modal="client">＋ Cadastrar cliente</button></div><div class="toolbar"><input id="clientSearch" placeholder="Buscar por nome ou telefone..."></div><div id="clientRows">${clientTable(clients)}</div></section>`}
+function clientTable(list){return list.length?`<table><thead><tr><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Observações</th></tr></thead><tbody>${list.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone||'—')}</td><td>${esc(x.email||'—')}</td><td>${esc(x.notes||'—')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhuma cliente cadastrada.</div>'}
+function finance(){let total=payments.reduce((s,p)=>s+Number(p.amount),0);return `<div class="grid"><div class="stat"><label>Total recebido</label><strong>${money(total)}</strong></div><div class="stat"><label>Lançamentos</label><strong>${payments.length}</strong></div><div class="stat"><label>Formas de pagamento</label><strong>${new Set(payments.map(p=>p.method)).size}</strong></div><div class="stat"><label>Agendamentos</label><strong>${appointments.length}</strong></div></div><section class="panel"><div class="panel-head"><h2>Pagamentos registrados</h2><button class="btn primary" data-modal="payment">＋ Registrar pagamento</button></div>${payments.length?`<table><thead><tr><th>Data</th><th>Cliente</th><th>Valor</th><th>Forma</th></tr></thead><tbody>${payments.map(p=>`<tr><td>${p.paid_at?new Date(p.paid_at).toLocaleDateString('pt-BR'):'—'}</td><td>${esc(p.appointments?.clients?.name||'—')}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum pagamento lançado.</div>'}</section>`}
+function reports(){let byService={};appointments.forEach(a=>{let n=a.services?.name||'Não informado';byService[n]=(byService[n]||0)+1});return `<section class="panel"><h2>Resumo de desempenho</h2><div class="grid" style="margin-top:15px"><div class="stat"><label>Clientes</label><strong>${clients.length}</strong></div><div class="stat"><label>Agendamentos</label><strong>${appointments.length}</strong></div><div class="stat"><label>Concluídos</label><strong>${appointments.filter(a=>a.status==='completed').length}</strong></div><div class="stat"><label>Cancelados</label><strong>${appointments.filter(a=>a.status==='cancelled').length}</strong></div></div><h2 style="margin-top:20px">Procedimentos agendados</h2>${Object.keys(byService).length?`<table><tbody>${Object.entries(byService).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Ainda não há dados para exibir.</div>'}</section>`}
+function modal(title,body){let m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="modal-card"><div class="modal-head"><h2>${title}</h2><button class="close">×</button></div>${body}</div>`;m.querySelector('.close').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};document.body.append(m);return m}
+function wire(){
+ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{current=b.dataset.page;render()});
+ document.querySelectorAll('[data-modal]').forEach(b=>b.onclick=()=>openModal(b.dataset.modal));
+ if($('#agendaDate')){const update=()=>{let d=$('#agendaDate').value,st=$('#agendaStatus').value;let l=appointments.filter(a=>a.start_at?.slice(0,10)===d&&(!st||a.status===st));$('#agendaRows').innerHTML=l.length?tableAppointments(l):'<div class="empty">Nenhum agendamento encontrado para este filtro.</div>'};$('#agendaDate').onchange=update;$('#agendaStatus').onchange=update;update()}
+ if($('#clientSearch'))$('#clientSearch').oninput=()=>{let q=$('#clientSearch').value.toLowerCase();$('#clientRows').innerHTML=clientTable(clients.filter(c=>(c.name+' '+(c.phone||'')).toLowerCase().includes(q)))}
+}
+function openModal(type){let m;
+ if(type==='client'){m=modal('Nova cliente',`<form id="recordForm"><div class="formgrid"><div class="field full"><label>Nome completo *</label><input name="name" required></div><div class="field"><label>Telefone</label><input name="phone"></div><div class="field"><label>E-mail</label><input name="email" type="email"></div><div class="field full"><label>Observações</label><textarea name="notes"></textarea></div></div><button class="btn primary" style="margin-top:16px">Salvar cliente</button></form>`);m.querySelector('form').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let {error}=await sb.from('clients').insert({...d,created_by:user.id});if(error)alert(error.message);else{m.remove();await refresh();render()}}}
+ if(type==='appointment'){m=modal('Novo agendamento',`<form id="recordForm"><div class="formgrid"><div class="field full"><label>Cliente *</label><select name="client_id" required>${clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div><div class="field full"><label>Procedimento</label><select name="service_id"><option value="">Selecione</option>${services.map(s=>`<option value="${s.id}">${esc(s.name)} · ${money(s.price)}</option>`).join('')}</select></div><div class="field"><label>Data e hora *</label><input type="datetime-local" name="start_at" required></div><div class="field"><label>Duração (minutos)</label><input type="number" name="duration_minutes" value="60" min="10"></div><div class="field"><label>Valor combinado (R$)</label><input type="number" name="price" step=".01" min="0"></div><div class="field"><label>Status</label><select name="status"><option value="scheduled">Agendado</option><option value="completed">Concluído</option></select></div><div class="field full"><label>Observações</label><textarea name="notes"></textarea></div></div><button class="btn primary" style="margin-top:16px" ${clients.length?'':'disabled'}>Salvar agendamento</button></form>`);let f=m.querySelector('form');let svc=f.elements.service_id;svc.onchange=()=>{let s=services.find(x=>x.id===svc.value);if(s)f.elements.price.value=s.price};f.onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(f));d.start_at=new Date(d.start_at).toISOString();d.duration_minutes=Number(d.duration_minutes);d.price=Number(d.price||0);d.created_by=user.id;let {error}=await sb.from('appointments').insert(d);if(error)alert(error.message);else{m.remove();await refresh();render()}}}
+ if(type==='payment'){m=modal('Registrar pagamento',`<form id="recordForm"><div class="formgrid"><div class="field full"><label>Agendamento *</label><select name="appointment_id" required>${appointments.map(a=>`<option value="${a.id}">${new Date(a.start_at).toLocaleString('pt-BR')} · ${esc(a.clients?.name||'Cliente')}</option>`).join('')}</select></div><div class="field"><label>Valor recebido (R$) *</label><input name="amount" type="number" min=".01" step=".01" required></div><div class="field"><label>Data</label><input name="paid_at" type="date" value="${today()}"></div><div class="field"><label>Forma de pagamento</label><select name="method"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Outro</option></select></div></div><button class="btn primary" style="margin-top:16px">Salvar pagamento</button></form>`);m.querySelector('form').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.amount=Number(d.amount);d.paid_at=d.paid_at||today();d.created_by=user.id;let {error}=await sb.from('payments').insert(d);if(error)alert(error.message);else{m.remove();await refresh();render()}}}
+}
+(async()=>{if(sb){$('#setupNotice').classList.add('hidden');let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await boot()}}else{$('#loginMsg').textContent='Configuração do Supabase incompleta: confira a URL e a chave pública no arquivo index.html.'}})();
+</script><script src="pwa.js"></script>
+</body></html>
